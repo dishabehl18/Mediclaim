@@ -37,6 +37,14 @@ Synthea and CMS exports have different layouts and need joining into one row per
 ## SQL
 See `database/queries.sql`. The database is written to `data/processed/mediclaim.db`.
 
+## Threat model
+| Threat | Protection |
+|---|---|
+| Oversized or wrong file exhausts memory | `.csv` only, with size, row and column limits |
+| Spreadsheet formula injection via downloads | Text cells starting with formula characters are escaped in the **Download CSV** button |
+| Unauthorised viewing of claims | **Not protected:** there is no login. Run locally with synthetic or de-identified data only |
+| Tampering with the data file or database | **Not protected:** relies on file system permissions |
+
 ## Limitations
 No coding-compliance, modifier or payer-policy checks; similar claims can be legitimate; synthetic results do not predict real-world performance; no HIPAA compliance claim; one procedure per claim row.
 

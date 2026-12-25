@@ -1,6 +1,6 @@
 import streamlit as st
 from config import settings as S
-from src import data, analytics, db
+from src import data, analytics, db, security
 
 @st.cache_data
 def run():
@@ -30,4 +30,4 @@ def page(title):
 
 def table(df, name):
     st.dataframe(df, hide_index=True, width="stretch")
-    st.download_button("Download CSV", df.to_csv(index=False), f"{name}.csv", "text/csv", key=name)
+    st.download_button("Download CSV", security.safe_csv(df), f"{name}.csv", "text/csv", key=name)

@@ -1,6 +1,7 @@
 import logging
 import numpy as np, pandas as pd
 from config import settings as S
+from src import security
 log = logging.getLogger("mediclaim")
 
 def generate(n=3000, seed=42):
@@ -52,7 +53,7 @@ def clean(raw):
 
 def load():
     if S.DATA_PATH:
-        return clean(pd.read_csv(S.DATA_PATH, dtype={"procedure_code": str}))
+        return clean(security.read_claims_csv(S.DATA_PATH))
     return clean(generate())
 
 def quality(df):
